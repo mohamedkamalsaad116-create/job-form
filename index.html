@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التقديم على وظيفة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #6C3FC5;
+  --purple-light: #8B5CF6;
+  --purple-pale: #EDE9FE;
+  --teal: #0D9488;
+  --teal-light: #14B8A6;
+  --teal-pale: #CCFBF1;
+  --coral: #E85D4A;
+  --coral-pale: #FEE2E0;
+  --gold: #D97706;
+  --gold-pale: #FEF3C7;
+  --blue: #2563EB;
+  --blue-pale: #DBEAFE;
+  --bg: #F5F3FF;
+  --card: #FFFFFF;
+  --text: #1E1B4B;
+  --text2: #6B7280;
+  --border: #DDD6FE;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0 0 60px;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--purple);
+  padding: 48px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  background: var(--purple-light);
+  border-radius: 50%;
+  opacity: 0.35;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 150px; height: 150px;
+  background: #A78BFA;
+  border-radius: 50%;
+  opacity: 0.3;
+}
+.hero-circle {
+  position: absolute;
+  top: 20px; left: 40%;
+  width: 80px; height: 80px;
+  background: #7C3AED;
+  border-radius: 50%;
+  opacity: 0.25;
+}
+.hero h1 {
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+.hero p {
+  font-size: 14px;
+  color: #C4B5FD;
+  position: relative;
+  z-index: 1;
+}
+.hero-icon {
+  width: 64px; height: 64px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  position: relative; z-index: 1;
+  font-size: 28px;
+}
+
+/* ── STEP INDICATOR ── */
+.stepper-wrap {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px 24px;
+  margin: -36px 16px 0;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 4px 24px rgba(108,63,197,0.12);
+  border: 1px solid var(--border);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+.s-dot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  background: #F3F4F6;
+  color: #9CA3AF;
+  border: 2px solid #E5E7EB;
+  transition: all .35s;
+  flex-shrink: 0;
+}
+.s-dot.active { background: var(--purple); color: #fff; border-color: var(--purple); transform: scale(1.1); box-shadow: 0 0 0 4px var(--purple-pale); }
+.s-dot.done { background: var(--teal); color: #fff; border-color: var(--teal); }
+.s-line { flex: 1; height: 3px; background: #E5E7EB; max-width: 56px; border-radius: 3px; transition: background .35s; }
+.s-line.done { background: var(--teal); }
+.s-labels { display: flex; justify-content: space-between; margin-top: 10px; padding: 0 4px; }
+.s-label { font-size: 11px; color: var(--text2); text-align: center; flex: 1; transition: color .3s; }
+.s-label.active { color: var(--purple); font-weight: 600; }
+.s-label.done { color: var(--teal); }
+
+/* ── PROGRESS BAR ── */
+.prog-wrap { padding: 12px 16px 0; }
+.prog { height: 5px; background: #E9E4FF; border-radius: 10px; overflow: hidden; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--purple-light)); border-radius: 10px; transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+/* ── MAIN CONTENT ── */
+.content { padding: 20px 16px 0; }
+.page { display: none; animation: fadeUp .3s ease; }
+.page.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(108,63,197,0.06);
+}
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--border);
+}
+.ic {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.ic-pur { background: var(--purple-pale); color: var(--purple); }
+.ic-tea { background: var(--teal-pale); color: var(--teal); }
+.ic-cor { background: var(--coral-pale); color: var(--coral); }
+.ic-gld { background: var(--gold-pale); color: var(--gold); }
+.ic-blu { background: var(--blue-pale); color: var(--blue); }
+
+/* ── FORM FIELDS ── */
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.row1 { margin-bottom: 12px; }
+.fld { display: flex; flex-direction: column; gap: 5px; }
+.fld label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  padding-right: 2px;
+}
+.fld input, .fld select {
+  padding: 10px 14px;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--text);
+  background: #FAFAFA;
+  outline: none;
+  transition: all .2s;
+}
+.fld input:focus, .fld select:focus {
+  border-color: var(--purple-light);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--purple-pale);
+}
+.fld input.err-inp { border-color: var(--coral); background: var(--coral-pale); }
+.err-txt { font-size: 11px; color: var(--coral); display: none; padding-right: 4px; }
+.err-txt.show { display: block; }
+
+/* ── EXP BOX ── */
+.exp-entry {
+  background: linear-gradient(135deg, #FAF5FF, #F0FDF4);
+  border: 1.5px solid #DDD6FE;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+  position: relative;
+}
+.exp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.rm-btn {
+  position: absolute;
+  left: 12px; top: 12px;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--coral-pale);
+  border: none;
+  cursor: pointer;
+  color: var(--coral);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background .15s;
+}
+.rm-btn:hover { background: var(--coral); color: #fff; }
+.add-exp {
+  width: 100%;
+  padding: 10px;
+  background: none;
+  border: 2px dashed var(--purple-light);
+  border-radius: 10px;
+  color: var(--purple);
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px;
+  transition: all .2s;
+  margin-top: 6px;
+}
+.add-exp:hover { background: var(--purple-pale); }
+
+/* ── JOB SELECTOR ── */
+.job-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.job-opt {
+  border: 2px solid #E5E7EB;
+  border-radius: 14px;
+  padding: 16px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  background: #FAFAFA;
+}
+.job-opt:hover { border-color: var(--purple-light); background: var(--purple-pale); transform: translateY(-2px); }
+.job-opt.sel {
+  border-color: var(--purple);
+  background: var(--purple);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(108,63,197,0.3);
+}
+.job-opt.sel .j-icon { color: #fff; }
+.job-opt.sel .j-name { color: #fff; }
+.j-icon { font-size: 26px; color: var(--purple); margin-bottom: 6px; display: block; line-height: 1; }
+.j-name { font-size: 11px; font-weight: 700; color: var(--text); line-height: 1.4; }
+.no-exp-check { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; cursor: pointer; }
+.no-exp-check input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--purple); cursor: pointer; }
+.no-exp-check span { font-size: 13px; color: var(--text2); }
+
+/* ── NAVIGATION ── */
+.nav { display: flex; gap: 10px; margin-top: 4px; }
+.btn-next {
+  flex: 1;
+  padding: 13px;
+  background: var(--purple);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px;
+  transition: all .2s;
+  box-shadow: 0 4px 14px rgba(108,63,197,0.35);
+}
+.btn-next:hover { background: #5B30B0; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(108,63,197,0.4); }
+.btn-next:active { transform: scale(0.98); }
+.btn-back {
+  padding: 13px 18px;
+  background: none;
+  color: var(--text2);
+  border: 1.5px solid #E5E7EB;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-back:hover { background: var(--bg); border-color: var(--border); }
+.btn-wa {
+  flex: 1;
+  padding: 13px;
+  background: #25D366;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px;
+  transition: all .2s;
+  box-shadow: 0 4px 14px rgba(37,211,102,0.35);
+}
+.btn-wa:hover { background: #1DB855; transform: translateY(-1px); }
+.btn-wa:active { transform: scale(0.98); }
+
+/* ── SUCCESS ── */
+.success-page { text-align: center; padding: 40px 20px; }
+.s-circle {
+  width: 90px; height: 90px;
+  background: var(--teal-pale);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 40px;
+  animation: pop .5s cubic-bezier(.4,0,.2,1);
+}
+@keyframes pop { 0%{transform:scale(0);opacity:0} 80%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
+.success-page h2 { font-size: 22px; font-weight: 900; color: var(--teal); margin-bottom: 8px; }
+.success-page p { font-size: 14px; color: var(--text2); line-height: 1.7; }
+.tag-pill {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 16px;
+}
+.tag-teal { background: var(--teal-pale); color: var(--teal); }
+
+/* ── MOBILE ── */
+@media (max-width: 480px) {
+  .row2 { grid-template-columns: 1fr; }
+  .job-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 22px; }
+}
+
+/* ── DECORATIVE DOTS ── */
+.dots-row {
+  display: flex; gap: 6px; justify-content: center;
+  margin-bottom: 12px;
+}
+.dot-sm { width: 8px; height: 8px; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-circle"></div>
+  <div class="hero-icon">💼</div>
+  <h1>التقديم على وظيفة</h1>
+  <p>أكمل بياناتك في 3 خطوات بسيطة</p>
+</div>
+
+<div style="max-width:640px;margin:0 auto;padding:0 0 20px">
+
+  <div class="stepper-wrap">
+    <div class="stepper">
+      <div class="s-dot active" id="sd1">1</div>
+      <div class="s-line" id="sl1"></div>
+      <div class="s-dot" id="sd2">2</div>
+      <div class="s-line" id="sl2"></div>
+      <div class="s-dot" id="sd3">3</div>
+    </div>
+    <div class="s-labels">
+      <span class="s-label active" id="lbl1">البيانات</span>
+      <span class="s-label" id="lbl2">الخبرة</span>
+      <span class="s-label" id="lbl3">الوظيفة</span>
+    </div>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog"><div class="prog-fill" id="progFill" style="width:33%"></div></div>
+  </div>
+
+  <div class="content">
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="p1">
+      <div class="card">
+        <div class="sec-title"><div class="ic ic-pur">👤</div> البيانات الشخصية</div>
+        <div class="row2">
+          <div class="fld">
+            <label>الاسم الكامل *</label>
+            <input id="fullName" type="text" placeholder="الاسم رباعي">
+            <span class="err-txt" id="e-name">الاسم مطلوب</span>
+          </div>
+          <div class="fld">
+            <label>رقم الموبايل *</label>
+            <input id="phone" type="tel" placeholder="01XXXXXXXXX">
+            <span class="err-txt" id="e-phone">رقم الموبايل مطلوب</span>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fld">
+            <label>تاريخ الميلاد *</label>
+            <input id="birth" type="date">
+            <span class="err-txt" id="e-birth">تاريخ الميلاد مطلوب</span>
+          </div>
+          <div class="fld">
+            <label>العنوان (المحافظة) *</label>
+            <input id="address" type="text" placeholder="مثال: القاهرة">
+            <span class="err-txt" id="e-addr">العنوان مطلوب</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title"><div class="ic ic-tea">🎓</div> البيانات التعليمية</div>
+        <div class="row2">
+          <div class="fld">
+            <label>الكلية / التخصص *</label>
+            <input id="faculty" type="text" placeholder="مثال: كلية التجارة">
+            <span class="err-txt" id="e-fac">الكلية مطلوبة</span>
+          </div>
+          <div class="fld">
+            <label>سنة التخرج *</label>
+            <input id="gradYear" type="number" placeholder="2024" min="1990" max="2030">
+            <span class="err-txt" id="e-grad">سنة التخرج مطلوبة</span>
+          </div>
+        </div>
+        <div class="row1">
+          <div class="fld">
+            <label>التقدير العام *</label>
+            <select id="grade">
+              <option value="">-- اختر التقدير --</option>
+              <option>امتياز مع مرتبة الشرف</option>
+              <option>امتياز</option>
+              <option>جيد جدًا</option>
+              <option>جيد</option>
+              <option>مقبول</option>
+            </select>
+            <span class="err-txt" id="e-grade">التقدير مطلوب</span>
+          </div>
+        </div>
+      </div>
+      <div class="nav">
+        <button class="btn-next" onclick="go2()">التالي ←</button>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="p2">
+      <div class="card">
+        <div class="sec-title"><div class="ic ic-cor">🏢</div> الخبرة العملية</div>
+        <label class="no-exp-check">
+          <input type="checkbox" id="noExp" onchange="toggleExp(this)">
+          <span>لا توجد خبرة سابقة (حديث التخرج)</span>
+        </label>
+        <div id="expWrap">
+          <div class="exp-entry" id="exp-0">
+            <div class="exp-badge">⭐ خبرة 1</div>
+            <div class="row2">
+              <div class="fld"><label>المسمى الوظيفي</label><input type="text" class="et" placeholder="مثال: موظف خدمة عملاء"></div>
+              <div class="fld"><label>اسم الشركة</label><input type="text" class="ec" placeholder="اسم الشركة"></div>
+            </div>
+            <div class="row2">
+              <div class="fld"><label>من تاريخ</label><input type="month" class="ef"></div>
+              <div class="fld"><label>إلى تاريخ</label><input type="month" class="eto"></div>
+            </div>
+            <div class="row1">
+              <div class="fld"><label>مكان الشركة</label><input type="text" class="el" placeholder="المدينة / المحافظة"></div>
+            </div>
+          </div>
+          <button class="add-exp" onclick="addExp()">+ إضافة خبرة أخرى</button>
+        </div>
+      </div>
+      <div class="nav">
+        <button class="btn-back" onclick="goPage(1)">→</button>
+        <button class="btn-next" onclick="go3()">التالي ←</button>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="p3">
+      <div class="card">
+        <div class="sec-title"><div class="ic ic-gld">🎯</div> اختر الوظيفة المناسبة</div>
+        <div class="job-grid">
+          <div class="job-opt" id="jc1" onclick="selJob('Operation Specialist','jc1')">
+            <span class="j-icon">⚙️</span>
+            <div class="j-name">Operation<br>Specialist</div>
+          </div>
+          <div class="job-opt" id="jc2" onclick="selJob('Customer Service Representative','jc2')">
+            <span class="j-icon">🎧</span>
+            <div class="j-name">Customer Service<br>Representative</div>
+          </div>
+          <div class="job-opt" id="jc3" onclick="selJob('Call Center','jc3')">
+            <span class="j-icon">📞</span>
+            <div class="j-name">Call<br>Center</div>
+          </div>
+        </div>
+        <span class="err-txt show" id="e-job" style="display:none;margin-top:10px;text-align:center;display:block">برجاء اختيار وظيفة أولًا</span>
+      </div>
+      <div class="card" style="background:linear-gradient(135deg,#F5F3FF,#E0F2FE);border-color:#C4B5FD">
+        <div class="sec-title"><div class="ic ic-blu">💬</div> كيف تصلك البيانات؟</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.8">بعد الضغط على زر الإرسال، هيفتح معاك واتساب تلقائيًا برسالة فيها كل بيانات المتقدم جاهزة ومرتبة. كل اللي عليك تعمله هو الضغط على <strong>إرسال</strong> داخل الواتساب.</p>
+      </div>
+      <div class="nav">
+        <button class="btn-back" onclick="goPage(2)">→</button>
+        <button class="btn-wa" onclick="sendWA()">📱 إرسال عبر واتساب</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="page" id="p4">
+      <div class="card">
+        <div class="success-page">
+          <div class="s-circle">✅</div>
+          <div class="dots-row">
+            <div class="dot-sm" style="background:#6C3FC5"></div>
+            <div class="dot-sm" style="background:#0D9488"></div>
+            <div class="dot-sm" style="background:#25D366"></div>
+          </div>
+          <h2>تم إرسال طلبك بنجاح!</h2>
+          <p>تم فتح واتساب برسالة تحتوي على جميع بياناتك.<br>سيتم التواصل معك في أقرب وقت ممكن.</p>
+          <span class="tag-pill tag-teal">شكرًا لتقديمك 🙏</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let selJobVal = '';
+let expN = 1;
+
+function goPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('p' + n).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  const pct = {1:33,2:66,3:100,4:100}[n];
+  document.getElementById('progFill').style.width = pct + '%';
+  ['sd1','sd2','sd3'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('active','done');
+    if (i+1 < n) el.classList.add('done');
+    else if (i+1 === n) el.classList.add('active');
+  });
+  ['sl1','sl2'].forEach((id,i) => document.getElementById(id).classList.toggle('done', i+1 < n));
+  ['lbl1','lbl2','lbl3'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('active','done');
+    if (i+1 < n) el.classList.add('done');
+    else if (i+1 === n) el.classList.add('active');
+  });
+}
+
+function req(id, errId) {
+  const el = document.getElementById(id);
+  const er = document.getElementById(errId);
+  if (!el.value.trim()) { el.classList.add('err-inp'); er.classList.add('show'); return false; }
+  el.classList.remove('err-inp'); er.classList.remove('show'); return true;
+}
+
+function go2() {
+  let ok = true;
+  if (!req('fullName','e-name')) ok=false;
+  if (!req('phone','e-phone')) ok=false;
+  if (!req('birth','e-birth')) ok=false;
+  if (!req('address','e-addr')) ok=false;
+  if (!req('faculty','e-fac')) ok=false;
+  if (!req('gradYear','e-grad')) ok=false;
+  const gr = document.getElementById('grade');
+  const ge = document.getElementById('e-grade');
+  if (!gr.value) { gr.classList.add('err-inp'); ge.classList.add('show'); ok=false; }
+  else { gr.classList.remove('err-inp'); ge.classList.remove('show'); }
+  if (ok) goPage(2);
+}
+
+function go3() { goPage(3); }
+
+function toggleExp(cb) {
+  document.getElementById('expWrap').style.opacity = cb.checked ? '0.4' : '1';
+  document.getElementById('expWrap').style.pointerEvents = cb.checked ? 'none' : 'auto';
+}
+
+function addExp() {
+  const idx = expN++;
+  const d = document.createElement('div');
+  d.className = 'exp-entry'; d.id = 'exp-'+idx;
+  d.innerHTML = `<button class="rm-btn" onclick="document.getElementById('exp-${idx}').remove()">✕</button>
+    <div class="exp-badge">⭐ خبرة ${idx+1}</div>
+    <div class="row2">
+      <div class="fld"><label>المسمى الوظيفي</label><input type="text" class="et" placeholder="المسمى الوظيفي"></div>
+      <div class="fld"><label>اسم الشركة</label><input type="text" class="ec" placeholder="اسم الشركة"></div>
+    </div>
+    <div class="row2">
+      <div class="fld"><label>من تاريخ</label><input type="month" class="ef"></div>
+      <div class="fld"><label>إلى تاريخ</label><input type="month" class="eto"></div>
+    </div>
+    <div class="row1">
+      <div class="fld"><label>مكان الشركة</label><input type="text" class="el" placeholder="المدينة"></div>
+    </div>`;
+  document.querySelector('.add-exp').before(d);
+}
+
+function selJob(val, id) {
+  selJobVal = val;
+  document.querySelectorAll('.job-opt').forEach(c => c.classList.remove('sel'));
+  document.getElementById(id).classList.add('sel');
+  document.getElementById('e-job').style.display = 'none';
+}
+
+function getExps() {
+  if (document.getElementById('noExp').checked) return 'لا توجد خبرة سابقة (حديث التخرج)';
+  const rows = [];
+  document.querySelectorAll('.exp-entry').forEach((b,i) => {
+    const t = b.querySelector('.et').value.trim();
+    const c = b.querySelector('.ec').value.trim();
+    const f = b.querySelector('.ef').value;
+    const to = b.querySelector('.eto').value || 'حتى الآن';
+    const l = b.querySelector('.el').value.trim();
+    if (t||c) rows.push(`  خبرة ${i+1}:\n  - المسمى: ${t||'-'}\n  - الشركة: ${c||'-'}\n  - الفترة: ${f||'-'} ← ${to}\n  - المكان: ${l||'-'}`);
+  });
+  return rows.length ? rows.join('\n\n') : 'لا توجد خبرة مُدخلة';
+}
+
+function sendWA() {
+  if (!selJobVal) { document.getElementById('e-job').style.display='block'; return; }
+  const n = document.getElementById('fullName').value.trim();
+  const ph = document.getElementById('phone').value.trim();
+  const b = document.getElementById('birth').value;
+  const a = document.getElementById('address').value.trim();
+  const f = document.getElementById('faculty').value.trim();
+  const y = document.getElementById('gradYear').value;
+  const g = document.getElementById('grade').value;
+  const exps = getExps();
+
+  const msg =
+`📋 *طلب تقديم على وظيفة*
+━━━━━━━━━━━━━━━━━━━
+
+👤 *البيانات الشخصية*
+• الاسم: ${n}
+• الموبايل: ${ph}
+• تاريخ الميلاد: ${b}
+• العنوان: ${a}
+
+🎓 *البيانات التعليمية*
+• الكلية: ${f}
+• سنة التخرج: ${y}
+• التقدير: ${g}
+
+🏢 *الخبرة العملية*
+${exps}
+
+🎯 *الوظيفة المطلوبة*
+${selJobVal}
+
+━━━━━━━━━━━━━━━━━━━`;
+
+  window.open('https://wa.me/201021535707?text=' + encodeURIComponent(msg), '_blank');
+  goPage(4);
+}
+</script>
+</body>
+</html>
